@@ -271,9 +271,8 @@ class SingleSliderImageWidget extends StatelessWidget {
                     ),
                     placeholderBuilder: (final BuildContext context) =>
                         const Center(
-                          child: CustomSvgPicture(
-                            svgImage: AppAssets.placeHolder,
-                            boxFit: BoxFit.contain,
+                          child: ProvixoPlaceholderImage(
+                            fit: BoxFit.contain,
                           ),
                         ),
                   ),
@@ -299,11 +298,10 @@ class SingleSliderImageWidget extends StatelessWidget {
                           ),
                   placeholder: (final BuildContext context, final String url) =>
                       const Center(
-                        child: CustomSvgPicture(
-                          svgImage: AppAssets.placeHolder,
+                        child: ProvixoPlaceholderImage(
                           width: 100,
                           height: 100,
-                          boxFit: BoxFit.contain,
+                          fit: BoxFit.contain,
                         ),
                       ),
                 ),

@@ -397,6 +397,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const CustomSizedBox(height: 24),
+                    const Center(child: ProvixoBrandLogoImage.auth()),
+                    const CustomSizedBox(height: 24),
                     _buildWelcomeContainer(),
                     const CustomSizedBox(height: 24),
                     if (_isAccountDeactivated) ...[

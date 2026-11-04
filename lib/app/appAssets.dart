@@ -8,11 +8,14 @@ abstract class AppAssets {
   static const String _paymentAssetsPath = "$_generalAssetsPath/payment";
 
   // Branding assets
+  static const String provixoBrandLogo =
+      "$_brandingAssetsPath/provixo_brand_logo.png";
+
   static const String splashScreenBottomLogo =
       "$_brandingAssetsPath/splash_screen_bottom_logo.svg";
   static const String splashLogo = "$_brandingAssetsPath/splash_logo.svg";
 
-  static const String placeHolder = "$_brandingAssetsPath/place_holder.svg";
+  static const String placeHolder = provixoBrandLogo;
   static const String loginLogoLight =
       "$_brandingAssetsPath/login_logo_light.svg";
   static const String loginLogoDark =

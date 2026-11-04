@@ -564,6 +564,8 @@ class _LogInScreenState extends State<LogInScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
+                            const Center(child: ProvixoBrandLogoImage.auth()),
+                            const CustomSizedBox(height: 24),
                             _buildWelcomeContainer(),
                             const CustomSizedBox(height: 24),
                             if (_isAccountDeactivated) ...[

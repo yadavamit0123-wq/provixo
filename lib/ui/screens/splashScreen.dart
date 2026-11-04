@@ -280,29 +280,10 @@ class _SplashScreenState extends State<SplashScreen> {
                       vertical: 10,
                     ),
                     child: const Center(
-                      child: CustomSvgPicture(
-                        svgImage: AppAssets.splashLogo,
-                        width: 225,
-                      ),
+                      child: ProvixoBrandLogoImage.splash(),
                     ),
                   ),
-                  if (showCompanyLogoOnSplash)
-                    SafeArea(
-                      child: Padding(
-                        padding: const EdgeInsetsDirectional.only(bottom: 24),
-                        child: Align(
-                          alignment: Alignment.bottomCenter,
-                          child: CustomText(
-                            'madeWithBy'.translate(context: context),
-                            fontSize: 14,
-                            fontWeight: FontWeight.w400,
-                            height: 20 / 14,
-                            color: context.colors.textInverseLight,
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
+                  ],
               ),
             ),
           );

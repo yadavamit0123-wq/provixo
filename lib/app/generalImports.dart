@@ -309,6 +309,7 @@ export '../ui/widgets/customRoundedButton.dart';
 export '../ui/widgets/customShimmerContainer.dart';
 export '../ui/screens/notification/widget/notificationItemContainer.dart';
 export '../ui/widgets/customSvgPicture.dart';
+export '../ui/widgets/provixoBrandLogoImage.dart';
 export '../ui/widgets/customText.dart';
 export '../ui/widgets/customTextFormfield.dart';
 export '../ui/widgets/customPasswordFieldWithValidators.dart';

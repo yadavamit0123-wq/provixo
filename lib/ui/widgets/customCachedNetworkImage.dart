@@ -36,12 +36,11 @@ class CustomCachedNetworkImage extends StatelessWidget {
                   )
                 : null,
             placeholderBuilder: (final BuildContext context) => Center(
-              child: CustomSvgPicture(
+              child: ProvixoPlaceholderImage(
                 avoideResponsive: avoideResponsive,
-                svgImage: AppAssets.placeHolder,
                 width: width,
                 height: height,
-                boxFit: BoxFit.contain,
+                fit: BoxFit.contain,
               ),
             ),
           )
@@ -77,12 +76,11 @@ class CustomCachedNetworkImage extends StatelessWidget {
                 ),
             placeholder: (final BuildContext context, final String url) =>
                 Center(
-                  child: CustomSvgPicture(
+                  child: ProvixoPlaceholderImage(
                     avoideResponsive: avoideResponsive,
-                    svgImage: AppAssets.placeHolder,
                     width: width,
                     height: height,
-                    boxFit: BoxFit.cover,
+                    fit: BoxFit.cover,
                   ),
                 ),
           );
