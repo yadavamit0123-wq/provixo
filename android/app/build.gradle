@@ -71,7 +71,6 @@ android {
             shrinkResources true
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            proguardFile "${buildDir}/tmp/missing_rules.pro"
         }
     }
     packagingOptions {
