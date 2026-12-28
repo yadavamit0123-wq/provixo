@@ -23,6 +23,9 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
+          # Pinned to the stable release this project last built with (Nov 2026).
+          # Unpinned "stable" moved to 3.50, which requires AGP 9 and broke the build.
+          flutter-version: 3.47.9
           channel: stable
           cache: true
 
