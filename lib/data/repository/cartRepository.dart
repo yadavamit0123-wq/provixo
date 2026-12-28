@@ -399,6 +399,10 @@ class CartRepository {
         'paystackLink': orderData['data']['paystack_link'] ?? '',
         'flutterwaveLink': orderData['data']['flutterwave'] ?? '',
         'xenditLink': orderData['data']['xendit'] ?? '',
+        'finalTotal':
+            orderData['data']['final_total']?.toString() ??
+            orderData['data']['total_amount']?.toString() ??
+            '',
       };
     } catch (e) {
       if (e is ApiException) {

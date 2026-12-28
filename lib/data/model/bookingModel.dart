@@ -1,3 +1,5 @@
+import 'package:e_demand/data/model/gstBillingModel.dart';
+
 ///Models for get_all_bookings (bucketed list) and get_booking_details (single booking)
 
 class BookingBuckets {
@@ -216,6 +218,7 @@ class BookingDetailModel {
     this.remarks,
     this.liveTrackingStarted,
     this.customJobRequest,
+    this.gstBilling,
   });
 
   BookingDetailModel.fromJson(final Map<String, dynamic> json) {
@@ -325,6 +328,7 @@ class BookingDetailModel {
     if (json['cancellation'] != null) {
       cancellation = BookingCancellation.fromJson(json['cancellation']);
     }
+    gstBilling = GstBilling.tryParse(json['gst_billing']);
   }
 
   Map<String, dynamic> toJson() {
@@ -383,6 +387,14 @@ class BookingDetailModel {
     if (cancellation != null) {
       data['cancellation'] = cancellation!.toJson();
     }
+    if (gstBilling != null) {
+      data['gst_billing'] = {
+        'enabled': gstBilling!.enabled,
+        'customer_payable': gstBilling!.customerPayable,
+        'customer_invoice_no': gstBilling!.customerInvoiceNo,
+        'final_total': gstBilling!.finalTotal,
+      };
+    }
     data['otp'] = otp;
     data['is_reorder_allowed'] = isReorderAllowed;
     data['is_pay_later_allowed'] = isPayLaterAllowed;
@@ -440,6 +452,7 @@ class BookingDetailModel {
   List<String>? workStartedProof;
   List<String>? workCompletedProof;
   BookingCancellation? cancellation;
+  GstBilling? gstBilling;
 }
 
 class BookingCustomJobRequest {

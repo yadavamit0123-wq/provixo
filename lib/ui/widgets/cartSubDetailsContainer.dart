@@ -145,17 +145,7 @@ class _CartSubDetailsContainerState extends State<CartSubDetailsContainer>
                     (sum, c) =>
                         sum + (int.tryParse(c.totalQuantity ?? '0') ?? 0),
                   );
-              final overallAmount =
-                  (cartData.totalOverallAmount?.isNotEmpty ?? false)
-                  ? cartData.totalOverallAmount!
-                  : allCarts
-                        .fold<double>(
-                          0,
-                          (sum, c) =>
-                              sum +
-                              (double.tryParse(c.overallAmount ?? '0') ?? 0),
-                        )
-                        .toString();
+              final overallAmount = GstBillingHelper.cartBarAmount(cartData);
 
               final avatarImages = _avatarImages(cartData);
 

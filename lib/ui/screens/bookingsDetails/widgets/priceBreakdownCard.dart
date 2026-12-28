@@ -278,6 +278,10 @@ class _PriceBreakdownCardState extends State<PriceBreakdownCard> {
                       "+ ${(fee.calculatedAmount ?? '0').priceFormat(context)}",
                 ),
               ),
+            GstBillingChargeRows(
+              gstBilling: booking.gstBilling,
+              useBookingLayout: true,
+            ),
             const CustomSizedBox(height: 8),
             CustomSizedBox(
               height: 1,

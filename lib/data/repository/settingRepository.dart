@@ -14,7 +14,7 @@ class SettingRepository {
     try {
       final response = await ApiClient.post(
         url: ApiUrl.getSystemSettings,
-        parameter: {},
+        parameter: {ApiParam.variable: "all"},
         useAuthToken: true,
       );
 

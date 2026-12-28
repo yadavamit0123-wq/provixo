@@ -53,6 +53,10 @@ class MyRequestCartCubit extends Cubit<MyRequestCartState> {
     if (state is MyRequestCartSuccess && isFrom == 'customJobRequest') {
       final BidProvider cartData = (state as MyRequestCartSuccess).bidderData;
 
+      if (cartData.gstBilling?.hasCustomerPayable == true) {
+        return cartData.gstBilling!.customerPayableValue.toString();
+      }
+
       final double visitingCharge = isAtStoreBooked
           ? 0
           : double.parse(cartData.visitingCharges ?? "0");

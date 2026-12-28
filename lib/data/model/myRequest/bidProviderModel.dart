@@ -1,3 +1,5 @@
+import 'package:e_demand/data/model/gstBillingModel.dart';
+
 class BidProvider {
   final int customJobId;
   final int providerId;
@@ -27,6 +29,7 @@ class BidProvider {
   final double? providerLatitude;
   final double? providerLongitude;
   final String? bookedOn;
+  final GstBilling? gstBilling;
 
   BidProvider({
     required this.customJobId,
@@ -57,6 +60,7 @@ class BidProvider {
     this.providerLatitude,
     this.providerLongitude,
     this.bookedOn,
+    this.gstBilling,
   });
 
   BidProvider.fromJson(Map<String, dynamic> json)
@@ -121,7 +125,8 @@ class BidProvider {
       providerLongitude = json['longitude'] == null
           ? null
           : double.tryParse(json['longitude'].toString()),
-      bookedOn = json['date_time']?.toString();
+      bookedOn = json['date_time']?.toString(),
+      gstBilling = GstBilling.tryParse(json['gst_billing']);
 
   factory BidProvider.empty() => BidProvider(
     customJobId: 0,

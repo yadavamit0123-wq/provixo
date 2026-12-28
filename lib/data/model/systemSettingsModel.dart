@@ -13,6 +13,7 @@ class SystemSettingsModel {
     this.customJobSettings,
     this.mapProvider,
     this.cartSettings,
+    this.gstBillingSettings,
   });
 
   SystemSettingsModel.fromJson(final Map<String, dynamic> json) {
@@ -56,6 +57,11 @@ class SystemSettingsModel {
             Map<String, dynamic>.from(json["cart_settings"]),
           )
         : null;
+    gstBillingSettings = json["gst_billing_settings"] is Map
+        ? GstBillingSettings.fromJson(
+            Map<String, dynamic>.from(json["gst_billing_settings"] as Map),
+          )
+        : null;
   }
 
   List<SocialMediaURL>? socialMediaURLs;
@@ -68,6 +74,7 @@ class SystemSettingsModel {
   CustomJobSettings? customJobSettings;
   String? mapProvider;
   CartSettings? cartSettings;
+  GstBillingSettings? gstBillingSettings;
 }
 
 class PaymentGatewaysSettings {

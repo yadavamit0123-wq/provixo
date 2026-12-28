@@ -129,4 +129,5 @@ class ApiParam {
 
   //multi-cart (manage_cart/get_cart/remove_from_cart delegation)
   static const String fromNewApp = "from_new_app";
+  static const String variable = "variable";
 }

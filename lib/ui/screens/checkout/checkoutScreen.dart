@@ -1901,7 +1901,32 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           if (!placeOrderState.isError) {
             placedOrderId = placeOrderState.orderId;
 
-            final double cartTotalAmount = _computeOnlinePaymentAmount();
+            final double? backendFinalTotal = double.tryParse(
+              placeOrderState.finalTotal ?? '',
+            );
+            final bool gstPayablePresent = widget.isFrom == 'customJobRequest'
+                ? (context.read<MyRequestCartCubit>().state
+                              is MyRequestCartSuccess &&
+                          (context.read<MyRequestCartCubit>().state
+                                  as MyRequestCartSuccess)
+                              .bidderData
+                              .gstBilling
+                              ?.hasCustomerPayable ==
+                              true)
+                : () {
+                    final CartState cartState = context.read<CartCubit>().state;
+                    if (cartState is! CartFetchSuccess) return false;
+                    final Cart cart = widget.isFrom == 'cart'
+                        ? cartState.cartData
+                        : (cartState.reOrderCartData ?? Cart());
+                    return cart.gstBilling?.hasCustomerPayable == true;
+                  }();
+            final double cartTotalAmount =
+                (gstPayablePresent &&
+                    backendFinalTotal != null &&
+                    backendFinalTotal > 0)
+                ? backendFinalTotal
+                : _computeOnlinePaymentAmount();
 
             if (selectedPaymentMethod == "cod") {
               _navigateToOrderConfirmation(isSuccess: true);
@@ -2935,17 +2960,19 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 }
                 if (state is MyRequestCartSuccess) {
                   final double customFinalTotal =
-                      (double.tryParse(
-                            state.bidderData.finalTotal ??
-                                state.bidderData.counterPrice,
-                          ) ??
-                          0) +
-                      (selectedDeliverableOption != "atStore"
-                          ? (double.tryParse(
-                                  state.bidderData.visitingCharges ?? "0",
-                                ) ??
-                                0)
-                          : 0);
+                      state.bidderData.gstBilling?.hasCustomerPayable == true
+                      ? state.bidderData.gstBilling!.customerPayableValue
+                      : (double.tryParse(
+                              state.bidderData.finalTotal ??
+                                  state.bidderData.counterPrice,
+                            ) ??
+                            0) +
+                          (selectedDeliverableOption != "atStore"
+                              ? (double.tryParse(
+                                      state.bidderData.visitingCharges ?? "0",
+                                    ) ??
+                                    0)
+                              : 0);
                   final String customFinalTotalText = customFinalTotal
                       .toStringAsFixed(2)
                       .priceFormat(context);
@@ -2987,7 +3014,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         fontweight: FontWeight.w400,
                       ),
                     ],
-                    if (selectedDeliverableOption != "atStore") ...[
+                    GstBillingChargeRows(
+                      gstBilling: state.bidderData.gstBilling,
+                    ),
+                    if (selectedDeliverableOption != "atStore" ||
+                        state.bidderData.gstBilling?.hasCustomerPayable ==
+                            true) ...[
                       const CustomSizedBox(height: 8),
                       Divider(height: 1, color: context.colors.borderDefault),
                       const CustomSizedBox(height: 8),
@@ -3041,24 +3073,15 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     }
                   }
 
+                  final Cart billCart = isCart
+                      ? state.cartData
+                      : (state.reOrderCartData ?? Cart());
                   final double preDiscountTotal =
-                      (double.tryParse(
-                            isCart
-                                ? state.cartData.overallAmount ?? "0"
-                                : state.reOrderCartData?.overallAmount ?? "0",
-                          ) ??
-                          0) -
-                      (selectedDeliverableOption == "atStore"
-                          ? (double.tryParse(
-                                  widget.isFrom == "cart"
-                                      ? state.cartData.visitingCharges ?? "0"
-                                      : state
-                                                .reOrderCartData
-                                                ?.visitingCharges ??
-                                            "0",
-                                ) ??
-                                0)
-                          : 0);
+                      GstBillingHelper.cartPayableBeforePromo(
+                        cart: billCart,
+                        isAtStoreBooked:
+                            selectedDeliverableOption == "atStore",
+                      );
                   final double finalTotal =
                       preDiscountTotal - promoCodeDiscount;
                   final String finalTotalText = finalTotal
@@ -3147,6 +3170,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           fontweight: FontWeight.w400,
                         ),
                       ],
+                    GstBillingChargeRows(gstBilling: billCart.gstBilling),
                     const CustomSizedBox(height: 8),
                     Divider(height: 1, color: context.colors.borderDefault),
                     const CustomSizedBox(height: 8),

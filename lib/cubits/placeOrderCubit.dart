@@ -20,6 +20,7 @@ class PlaceOrderSuccess extends PlaceOrderState {
     required this.cashfreeOrderId,
     this.customJobRequestId,
     this.bidderId,
+    this.finalTotal,
   });
 
   final bool isError;
@@ -34,6 +35,7 @@ class PlaceOrderSuccess extends PlaceOrderState {
   final String xenditLink;
   final String cashfreePaymentSessionId;
   final String cashfreeOrderId;
+  final String? finalTotal;
 }
 
 class PlaceOrderFailure extends PlaceOrderState {
@@ -127,6 +129,7 @@ class PlaceOrderCubit extends Cubit<PlaceOrderState> {
           xenditLink: orderData['xenditLink'],
           cashfreePaymentSessionId: cashfreePaymentSessionId,
           cashfreeOrderId: cashfreeOrderId,
+          finalTotal: orderData['finalTotal']?.toString(),
         ),
       );
       final successPayload = {
@@ -134,6 +137,7 @@ class PlaceOrderCubit extends Cubit<PlaceOrderState> {
         'payment_method': paymentMethod,
         'promo_code_id': promoCodeId ?? '',
         'total_amount':
+            orderData['finalTotal']?.toString() ??
             orderData['totalAmount']?.toString() ??
             orderData['finalAmount']?.toString() ??
             '',

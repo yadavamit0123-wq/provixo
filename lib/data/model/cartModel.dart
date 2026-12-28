@@ -1,3 +1,4 @@
+import 'package:e_demand/data/model/gstBillingModel.dart';
 import 'package:e_demand/data/model/serviceModel.dart';
 
 class Cart {
@@ -32,6 +33,7 @@ class Cart {
   double? providerLatitude;
   double? providerLongitude;
   double? distance;
+  GstBilling? gstBilling;
 
   Cart({
     this.carId,
@@ -61,6 +63,7 @@ class Cart {
     this.totalOverallAmount,
     this.isProviderVerified,
     this.providerImage,
+    this.gstBilling,
   });
 
   Cart.fromJson(final Map<String, dynamic> json) {
@@ -109,6 +112,7 @@ class Cart {
       json['provider_longitude']?.toString() ?? '',
     );
     distance = double.tryParse(json['distance']?.toString() ?? '');
+    gstBilling = GstBilling.tryParse(json['gst_billing']);
     if (json['other_carts'] != null && json['other_carts'] is List) {
       otherCarts = <Cart>[];
       (json['other_carts'] as List).forEach((final v) {

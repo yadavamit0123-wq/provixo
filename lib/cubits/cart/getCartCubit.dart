@@ -163,13 +163,10 @@ class CartCubit extends Cubit<CartState> {
           ? (state as CartFetchSuccess).cartData
           : (state as CartFetchSuccess).reOrderCartData!;
 
-      final double visitingCharge = isAtStoreBooked
-          ? double.tryParse(cartData.visitingCharges ?? "0") ?? 0
-          : 0;
-
-      return ((double.tryParse(cartData.overallAmount ?? '0') ?? 0) -
-              visitingCharge)
-          .toString();
+      return GstBillingHelper.cartPayableBeforePromo(
+        cart: cartData,
+        isAtStoreBooked: isAtStoreBooked,
+      ).toString();
     }
     return '0';
   }
