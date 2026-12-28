@@ -73,6 +73,14 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
+
+    lint {
+        // On AGP 9, release lint for stripe_android needs play-services-tapandpay, which Google
+        // only gives to approved push-provisioning partners, so it can never be downloaded here.
+        // See https://github.com/flutter-stripe/flutter_stripe/issues/2252
+        checkReleaseBuilds = false
+    }
+
     packagingOptions {
         exclude 'META-INF/DEPENDENCIES'
         exclude 'META-INF/LICENSE'
