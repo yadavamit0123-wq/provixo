@@ -91,10 +91,10 @@
 
         <meta-data
             android:name="vn.hunghd.flutterdownloader.NOTIFICATION_ICON"
-            android:resource="@mipmap/ic_launcher_foreground" />
+            android:resource="@drawable/ic_stat_provixo" />
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
-            android:resource="@mipmap/ic_launcher_foreground" />
+            android:resource="@drawable/ic_stat_provixo" />
 
     </application>
 </manifest>
